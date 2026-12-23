@@ -12,5 +12,6 @@
     if (e.key === 'Escape' && top.classList.contains('open')) { set(false); b.focus(); }
   });
   document.querySelectorAll('.nav a').forEach(function (a) { a.addEventListener('click', function () { set(false); }); });
-  window.matchMedia('(min-width:1221px)').addEventListener('change', function (m) { if (m.matches) set(false); });
+  var mq = window.matchMedia('(min-width:1221px)');
+  if (mq.addEventListener) mq.addEventListener('change', function (m) { if (m.matches) set(false); });
 })();

@@ -74,7 +74,7 @@ function kosei_schema() {
 		'design'    => array( '色', 'サイト全体の色を変更できます。', array(
 			'c_main'   => array( 'メインの青', 'color', '#1766ad' ),
 			'c_pale'   => array( '淡い背景色', 'color', '#f1f7fd' ),
-			'c_accent' => array( 'お問い合わせボタンの色', 'color', '#c4351f' ),
+			'c_accent' => array( 'お問い合わせボタンの色', 'color', '#1766ad' ),
 		) ),
 		'hero'      => array( 'トップの大きな写真', '', array(
 			'hero_img'  => array( '写真（横2000px以上を推奨）', 'image', 'hero.jpg' ),
