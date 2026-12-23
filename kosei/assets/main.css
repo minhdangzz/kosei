@@ -62,9 +62,13 @@ figure{margin:0}
 /* sections */
 .sec{position:relative;padding:clamp(4rem,8vw,8rem) max(var(--gx),calc((100% - var(--w))/2))}
 .sec h2{font-size:clamp(1.6rem,2.6vw,2.2rem);margin-bottom:1.6rem}
+h2 .en{display:inline-block;color:var(--blue)}h2 .gp{word-spacing:.25em}.cta h2 .en{color:inherit}
+h2 .ph{display:inline-block}
+.sec h3.catch{font-size:clamp(1.6rem,2.6vw,2.2rem);margin-bottom:1.6rem}
 .sec .lead{max-width:46em;margin-bottom:3.2rem;font-size:1.05rem;color:var(--sub)}
 .pale{background:var(--pale)}
 .facts{position:relative;display:grid;grid-template-columns:repeat(auto-fit,minmax(12rem,1fr));width:min(100% - 2*var(--gx),var(--w));margin:0 auto;padding-top:3.4rem}
+.facts+.pale{margin-top:3.4rem}
 .fact{padding:.4rem 1.8rem;border-left:1px solid var(--line)}
 .fact p{margin:0;font-size:.97rem;color:var(--sub);line-height:1.7}
 .fact .n{font-size:clamp(1.4rem,2.1vw,1.9rem);font-weight:700;color:var(--blue);line-height:1.4}
@@ -87,6 +91,7 @@ figure{margin:0}
 .gal+h2{margin-top:5.5rem}
 .gal figure{position:relative;margin:0}
 .gal img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:var(--r)}
+.gal .vid iframe,.gal .vid video{display:block;width:100%;aspect-ratio:4/3;border:0;border-radius:var(--r);background:#0d1a26;object-fit:contain}
 .gal figcaption{margin-top:.7rem;font-size:.97rem;line-height:1.6;font-weight:500;color:var(--ink)}
 
 .steps{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);counter-reset:s}
@@ -180,7 +185,7 @@ figure{margin:0}
  .facts{grid-template-columns:repeat(2,minmax(0,1fr));gap:1.4rem 0;padding-top:2rem}.fact{padding:0 1rem}
  .board{grid-template-columns:repeat(2,minmax(0,1fr));gap:2rem 1rem}
  .half{grid-template-columns:minmax(0,1fr)}
- .gal{grid-template-columns:repeat(2,minmax(0,1fr));gap:1.5rem .8rem}.gal figcaption{font-size:.9rem}.gal+h2{margin-top:3.5rem}
+ .gal{grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-flow:dense;gap:1.5rem .8rem}.gal .vid{grid-column:1/-1}.gal .vid iframe,.gal .vid video{aspect-ratio:16/9}.gal figcaption{font-size:.9rem}.gal+h2{margin-top:3.5rem}
  .item{grid-template-columns:2.6rem minmax(0,1fr);padding:1.8rem 0}.item::before{font-size:2rem}.item h3,.fl h3{font-size:1.22rem}.item p{grid-column:1/-1}
  .fl{grid-template-columns:3.2rem minmax(0,1fr);gap:0 1.2rem;padding-bottom:2.2rem}.fl::before{width:3.2rem;height:3.2rem;font-size:1.3rem;grid-row:1/3}.fl::after{left:1.6rem;top:3.2rem}.fl h3{padding-top:.6rem}.fl p{grid-column:2;padding-top:.5rem}
  .wp-block-table th,.wp-block-table td{display:block;width:auto;padding-inline:0}.wp-block-table th{border:0;padding-bottom:0}.wp-block-table td{padding-top:.2rem}

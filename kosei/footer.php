@@ -2,7 +2,7 @@
 <?php $contact = kosei_url( 'contact' ); ?>
 <?php if ( ! is_page( 'contact' ) ) : ?>
 <section class="cta" data-edit="cta"><div class="wrap">
-	<div><h2><?php echo esc_html( kosei_opt( 'cta_ttl' ) ); ?></h2><p><?php echo kosei_br( kosei_opt( 'cta_text' ) ); ?></p></div>
+	<div><h2><?php echo esc_html( kosei_opt( 'cta_ttl' ) ) . kosei_en( 'cta_en' ); ?></h2><p><?php echo kosei_br( kosei_opt( 'cta_text' ) ); ?></p></div>
 	<div class="acts">
 		<?php if ( kosei_tel() ) : ?><a class="btn btn-line" href="<?php echo esc_url( kosei_tel_href() ); ?>"><?php echo esc_html( kosei_tel() ); ?></a><?php endif; ?>
 		<a class="btn" href="<?php echo esc_url( $contact ); ?>">お問い合わせフォームへ</a>

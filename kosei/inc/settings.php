@@ -4,7 +4,7 @@ if ( ! defined( 'ABSPATH' ) ) { exit; }
 
 /** トップページで並べ替え・表示切替ができるセクション */
 function kosei_home_sections() {
-	return array( 'facts', 'services', 'cases', 'strengths', 'message', 'flow', 'area' );
+	return array( 'facts', 'message', 'services', 'cases', 'strengths', 'flow', 'area' );
 }
 
 /** セクション => array( 見出し, 説明, 項目 => array( ラベル, 種類, 初期値 ) ) */
@@ -87,19 +87,25 @@ function kosei_schema() {
 		'facts'     => array( '数字で見る会社', '', $rep( 'facts', $facts, array( array( 'l', '項目', 'text' ), array( 'v', '内容', 'text' ) ) ) ),
 		'services'  => array( '事業内容', '名前を空欄にするとその項目は表示されません。', array(
 			'services_ttl'  => array( '見出し', 'text', '事業内容' ),
+			'services_en' => array( '見出し横の英語（空欄で非表示）', 'text', 'Our Services' ),
 			'services_lead' => array( '説明文', 'textarea', '塗る、張る、積む、打つ、防ぐ。下地づくりから仕上げまで、素材に合わせた施工を承ります。' ),
 		) + $rep( 'services', $services, array( array( 't', '名前', 'text' ), array( 'x', '工事内容（1行に1つ）', 'textarea' ), array( 'i', '写真', 'image' ) ) ) ),
 		'cases'     => array( '施工事例', '写真の追加・変更・削除は、管理画面左の「施工事例」から行えます。', array(
 			'cases_ttl'  => array( '見出し', 'text', '施工事例' ),
+			'cases_en' => array( '見出し横の英語（空欄で非表示）', 'text', 'Our Projects' ),
 			'cases_lead' => array( '説明文', 'textarea', '' ),
 			'cases_num'  => array( 'トップに表示する枚数', 'number', 6 ),
 			'works_lead' => array( '施工事例ページの説明文', 'textarea', '写真をクリックすると拡大してご覧いただけます。' ),
 		) ),
 		'strengths' => array( '私たちの強み', 'トップには名前のみ、「私たちの強み」ページには説明も表示されます。', array(
 			'strengths_ttl' => array( '見出し', 'text', '私たちの強み' ),
+			'strengths_en' => array( '見出し横の英語（空欄で非表示）', 'text', 'Our Strengths' ),
 			'strengths_img' => array( 'トップの写真', 'image', 'case-13.jpg' ),
 		) + $rep( 'strengths', $strengths, array( array( 't', '名前', 'text' ), array( 'x', '説明', 'textarea' ) ) ) ),
 		'message'   => array( '社長のメッセージ', '', array(
+			'message_btn'   => array( 'トップのボタンの文字（空欄で非表示）', 'text', '社長からのメッセージ' ),
+			'message_label' => array( 'トップの見出しの上の文字（空欄で非表示）', 'text', '社長からのメッセージ' ),
+			'message_en' => array( '見出し横の英語（空欄で非表示）', 'text', 'Message from the President' ),
 			'message_ttl'   => array( 'トップの見出し', 'text', '人材の力と確かな技術で、建設現場を支える。' ),
 			'message_text'  => array( 'トップの文章', 'textarea', "日本建設業界は現在、職人の高齢化や若手人材の不足、現場の人手不足、技術継承など、さまざまな課題に直面しています。\n\n経験豊富な人材が培ってきた知識と技術、そして若い世代の力と柔軟な対応力を融合させることで、安定した施工体制づくりを目指しています。" ),
 			'message_img'   => array( '写真', 'image', 'case-08.jpg' ),
@@ -109,12 +115,14 @@ function kosei_schema() {
 		) ),
 		'flow'      => array( '施工の流れ', '', array(
 			'flow_ttl'   => array( '見出し', 'text', '施工の流れ' ),
+			'flow_en' => array( '見出し横の英語（空欄で非表示）', 'text', 'Our Process' ),
 			'flow_lead'  => array( 'トップの説明文', 'textarea', 'お問い合わせから施工完了まで、丁寧かつスムーズに対応いたします。' ),
 			'flow_plead' => array( '施工の流れページの説明文', 'textarea', '株式会社KŌSEIでは、お問い合わせから現地調査、お見積もり、施工、完了・お引き渡しまで、一つひとつの工程を大切にし、責任を持って対応いたします。' ),
 			'flow_close' => array( '施工の流れページの締めの文章', 'textarea', 'お問い合わせからお引き渡しまで、お客様に安心してお任せいただけるよう、誠実で丁寧な対応を心がけています。' ),
 		) + $rep( 'flow', $flow, array( array( 't', '工程名', 'text' ), array( 's', '短い説明（トップ）', 'textarea' ), array( 'x', '詳しい説明（ページ）', 'textarea' ) ) ) ),
 		'area'      => array( '対応エリア', '', array(
 			'area_ttl'   => array( '見出し', 'text', '関東エリアを中心に、幅広い地域に対応。' ),
+			'area_en' => array( '見出し横の英語（空欄で非表示）', 'text', 'Service Area' ),
 			'area_text'  => array( 'トップの文章', 'textarea', '埼玉県を拠点に、関東エリアを中心として左官工事および建築関連工事を承っております。その他の地域につきましても、お気軽にご相談ください。' ),
 			'area_ptext' => array( '対応エリアページの文章', 'textarea', "株式会社KŌSEIは、埼玉県を拠点に、関東エリアを中心として左官工事および建築関連工事を承っております。\n\n地域や現場の規模を問わず、ご依頼内容に応じて柔軟に対応いたします。その他の地域につきましても、お気軽にご相談ください。" ),
 			'area_base'  => array( '拠点', 'text', '埼玉県（川越市・拠点）' ),
@@ -122,6 +130,7 @@ function kosei_schema() {
 		) ),
 		'cta'       => array( 'お問い合わせの帯・フッター', '', array(
 			'cta_ttl'   => array( '帯の見出し', 'text', '工事のご依頼・ご相談はお気軽に' ),
+			'cta_en' => array( '見出し横の英語（空欄で非表示）', 'text', 'Contact Us' ),
 			'cta_text'  => array( '帯の説明文', 'textarea', '現地調査やお見積もりのご相談も承っております。' ),
 			'foot_note' => array( 'フッターの注記', 'text', '掲載写真の一部はイメージです。' ),
 		) ),
