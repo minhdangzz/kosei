@@ -45,8 +45,8 @@ figure{margin:0}
 .hero{position:relative}
 .hero .bg{width:100%;height:min(80vh,54rem);min-height:39rem;object-fit:cover}
 .hero .panel{position:absolute;left:max(var(--gx),calc((100% - var(--w))/2));bottom:3.5rem;width:min(35rem,50%);background:#fff;border-radius:var(--r);padding:2.8rem 3rem}
-.label{display:flex;flex-wrap:wrap;justify-content:center;align-items:baseline;gap:0 .9rem;margin-bottom:1.5rem;padding-bottom:1rem;border-bottom:1px solid var(--line);text-align:center;line-height:1.6}
-.label b{font-size:1.2rem}.label span{font-size:.97rem;color:var(--sub)}
+.label{display:flex;flex-wrap:wrap;justify-content:center;align-items:baseline;gap:0 .7rem;margin-bottom:1.5rem;padding-bottom:1rem;border-bottom:1px solid var(--line);text-align:center;line-height:1.6}
+.label b{font-size:1.42rem;font-weight:900}.label span{font-size:1.02rem;font-weight:700;color:var(--ink)}
 .mark{display:flex;align-items:center;gap:1.1rem;margin-bottom:1.7rem}
 .mark img{width:10rem;height:auto}
 .mark span{font-weight:700;font-size:1.1rem;line-height:1.6;color:var(--blue);word-break:keep-all;overflow-wrap:anywhere}
@@ -164,7 +164,7 @@ figure{margin:0}
  .open .burger i:nth-of-type(1){transform:translateY(8px) rotate(45deg)}.open .burger i:nth-of-type(2){opacity:0}.open .burger i:nth-of-type(3){transform:translateY(-8px) rotate(-45deg)}
 }
 @media(max-width:960px){
- .hero .panel{width:58%;padding:2.4rem}
+ .hero .panel{width:61%;padding:2.4rem}
  .steps{grid-auto-flow:row}.step{padding:0 0 2rem 4.6rem;min-height:5.2rem}.step::before{position:absolute;left:0;top:0}.step::after{left:1.65rem;right:auto;top:3.3rem;bottom:0;width:1px;height:auto}.step h3{padding-top:.7rem}
 }
 @media(max-width:782px){
@@ -175,7 +175,7 @@ figure{margin:0}
  .hero .bg{height:62vw;min-height:0}
  .hero .panel{position:static;width:auto;padding:1.8rem var(--gx) 1rem;border-radius:0}
  .mark img{width:8.4rem}.mark span{font-size:1rem}
- .label{column-gap:.5rem}.label b{font-size:min(1.15rem,4.1vw)}.label span{font-size:max(12px,min(.95rem,3.4vw))}
+ .label{column-gap:.35rem}.label b{font-size:min(1.5rem,4.4vw)}.label span{font-size:max(11.5px,min(1.1rem,3.3vw))}
  .acts .btn{flex:1 1 100%}
  .facts{grid-template-columns:repeat(2,minmax(0,1fr));gap:1.4rem 0;padding-top:2rem}.fact{padding:0 1rem}
  .board{grid-template-columns:repeat(2,minmax(0,1fr));gap:2rem 1rem}

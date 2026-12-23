@@ -23,7 +23,7 @@ add_action( 'after_setup_theme', function () {
 } );
 
 add_action( 'wp_enqueue_scripts', function () {
-	wp_enqueue_style( 'kosei-font', 'https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap', array(), null );
+	wp_enqueue_style( 'kosei-font', 'https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@400;500;700;900&display=swap', array(), null );
 	wp_enqueue_style( 'kosei', get_theme_file_uri( 'assets/main.css' ), array(), KOSEI_VER );
 	wp_add_inline_style( 'kosei', sprintf( ':root{--blue:%s;--pale:%s;--red:%s}', sanitize_hex_color( kosei_opt( 'c_main' ) ) ?: '#1766ad', sanitize_hex_color( kosei_opt( 'c_pale' ) ) ?: '#f1f7fd', sanitize_hex_color( kosei_opt( 'c_accent' ) ) ?: '#1766ad' ) );
 	wp_enqueue_script( 'kosei', get_theme_file_uri( 'assets/main.js' ), array(), KOSEI_VER, true );
