@@ -78,6 +78,8 @@ function kosei_schema() {
 		) ),
 		'hero'      => array( 'トップの大きな写真', '', array(
 			'hero_img'  => array( '写真（横2000px以上を推奨）', 'image', 'hero.jpg' ),
+			'hero_label'    => array( 'ロゴの上の文字（空欄で非表示）', 'text', '社長からのメッセージ' ),
+			'hero_label_en' => array( 'ロゴの上の文字（英語）', 'text', 'Message from the President' ),
 			'hero_sub'  => array( 'ロゴ横の文字', 'textarea', "左官・タイル・ブロック\n床・防水の専門施工" ),
 			'hero_ttl'  => array( '見出し', 'text', '建設業界の課題に、確かな力で応える。' ),
 			'hero_text' => array( '説明文', 'textarea', '経験豊富な人材と若い力、そして確かな技術で、日本建設業界の課題解決に貢献します。' ),

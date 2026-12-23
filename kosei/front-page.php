@@ -2,6 +2,9 @@
 <section class="hero" data-edit="hero">
 	<img class="bg" src="<?php echo esc_url( kosei_opt( 'hero_img' ) ?: kosei_img( 'hero.jpg' ) ); ?>" alt="" fetchpriority="high">
 	<div class="panel">
+		<?php if ( kosei_opt( 'hero_label' ) || kosei_opt( 'hero_label_en' ) ) : ?>
+		<div class="label"><b><?php echo esc_html( kosei_opt( 'hero_label' ) ); ?></b> <span lang="en"><?php echo esc_html( kosei_opt( 'hero_label_en' ) ); ?></span></div>
+		<?php endif; ?>
 		<div class="mark"><img src="<?php echo esc_url( kosei_img( 'logo.svg' ) ); ?>" width="172" height="86" alt="皇盛"><span><?php echo kosei_br( kosei_opt( 'hero_sub' ) ); ?></span></div>
 		<h1><?php echo esc_html( kosei_opt( 'hero_ttl' ) ); ?></h1>
 		<?php kosei_paras( kosei_opt( 'hero_text' ) ); ?>
