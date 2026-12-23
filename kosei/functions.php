@@ -41,7 +41,7 @@ function kosei_url( $slug ) {
 	$p = get_page_by_path( $slug );
 	return $p ? get_permalink( $p ) : home_url( '/' . $slug . '/' );
 }
-function kosei_img( $file ) { return get_theme_file_uri( 'assets/img/' . $file ); }
+function kosei_img( $file ) { return add_query_arg( 'v', KOSEI_VER, get_theme_file_uri( 'assets/img/' . $file ) ); }
 
 add_shortcode( 'kosei_tel', function () {
 	return kosei_tel()
