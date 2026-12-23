@@ -1,0 +1,31 @@
+</main>
+<?php $contact = kosei_url( 'contact' ); ?>
+<?php if ( ! is_page( 'contact' ) ) : ?>
+<section class="cta" data-edit="cta"><div class="wrap">
+	<div><h2><?php echo esc_html( kosei_opt( 'cta_ttl' ) ); ?></h2><p><?php echo kosei_br( kosei_opt( 'cta_text' ) ); ?></p></div>
+	<div class="acts">
+		<?php if ( kosei_tel() ) : ?><a class="btn btn-line" href="<?php echo esc_url( kosei_tel_href() ); ?>"><?php echo esc_html( kosei_tel() ); ?></a><?php endif; ?>
+		<a class="btn" href="<?php echo esc_url( $contact ); ?>">お問い合わせフォームへ</a>
+	</div>
+</div></section>
+<?php endif; ?>
+<footer class="foot"><div class="wrap">
+	<div>
+		<img class="fm" src="<?php echo esc_url( kosei_img( 'logo.svg' ) ); ?>" width="150" height="75" alt="皇盛">
+		<p><b><?php echo esc_html( kosei_opt( 'name' ) ); ?></b><br><?php echo esc_html( kosei_opt( 'addr' ) ); ?>
+		<?php if ( kosei_tel() ) : ?><br>TEL <a href="<?php echo esc_url( kosei_tel_href() ); ?>"><?php echo esc_html( kosei_tel() ); ?></a><?php endif; ?></p>
+	</div>
+	<nav aria-label="フッターメニュー"><ul>
+	<?php foreach ( kosei_pages() as $slug => $p ) : if ( 'home' === $slug ) { continue; } ?>
+		<li><a href="<?php echo esc_url( kosei_url( $slug ) ); ?>"><?php echo esc_html( $p['title'] ); ?></a></li>
+	<?php endforeach; ?>
+	</ul></nav>
+	<div class="copy"><span>&copy; <?php echo esc_html( wp_date( 'Y' ) ); ?> <?php echo esc_html( kosei_opt( 'name_en' ) ); ?></span><span><?php echo esc_html( kosei_opt( 'foot_note' ) ); ?></span></div>
+</div></footer>
+<div class="bar">
+	<?php if ( kosei_tel() ) : ?><a href="<?php echo esc_url( kosei_tel_href() ); ?>">電話する</a><?php endif; ?>
+	<a href="<?php echo esc_url( is_page( 'contact' ) ? '#contact-form' : $contact ); ?>">お問い合わせ</a>
+</div>
+<?php wp_footer(); ?>
+</body>
+</html>

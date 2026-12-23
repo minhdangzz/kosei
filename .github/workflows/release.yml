@@ -1,0 +1,30 @@
+name: release
+on:
+  push:
+    branches: [main]
+    paths: ['kosei/**', '.github/workflows/release.yml']
+permissions:
+  contents: write
+concurrency: release
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check PHP syntax
+        run: find kosei -name '*.php' -print0 | xargs -0 -n1 php -l
+      - name: Set version and build zip
+        run: |
+          V="2.1.${{ github.run_number }}"
+          echo "V=$V" >> "$GITHUB_ENV"
+          sed -i "s/^Version: .*/Version: $V/" kosei/style.css
+          sed -i "s/define( 'KOSEI_VER', '[^']*' )/define( 'KOSEI_VER', '$V' )/" kosei/functions.php
+          grep -q "^Version: $V$" kosei/style.css
+          grep -q "'KOSEI_VER', '$V'" kosei/functions.php
+          php -l kosei/functions.php
+          zip -qr kosei.zip kosei
+          printf '{"version":"%s"}' "$V" > update.json
+      - name: Publish release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release create "v$V" kosei.zip update.json --target "$GITHUB_SHA" --title "v$V" --notes "${{ github.sha }}"
