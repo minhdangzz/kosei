@@ -23,6 +23,10 @@ add_filter( 'update_themes_github.com', function ( $update, $data, $stylesheet )
 	);
 }, 10, 3 );
 
-add_filter( 'auto_update_theme', function ( $on, $item ) {
-	return isset( $item->theme ) && 'kosei' === $item->theme ? true : $on;
-}, 10, 2 );
+/* 自動更新は最初だけ有効にし、その後は「外観 > テーマ > KOSEI」の有効化・無効化に従う */
+add_action( 'init', function () {
+	if ( get_site_option( 'kosei_auto_update_set' ) ) { return; }
+	$on = (array) get_site_option( 'auto_update_themes', array() );
+	if ( ! in_array( 'kosei', $on, true ) ) { $on[] = 'kosei'; update_site_option( 'auto_update_themes', array_values( array_filter( $on ) ) ); }
+	update_site_option( 'kosei_auto_update_set', '1' );
+} );
