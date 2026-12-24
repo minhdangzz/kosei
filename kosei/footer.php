@@ -20,7 +20,7 @@
 		<li><a href="<?php echo esc_url( kosei_url( $slug ) ); ?>"><?php echo esc_html( $p['title'] ); ?></a></li>
 	<?php endforeach; ?>
 	</ul></nav>
-	<div class="copy"><span>&copy; <?php echo esc_html( wp_date( 'Y' ) ); ?> <?php echo esc_html( kosei_opt( 'name_en' ) ); ?></span><span><?php echo esc_html( kosei_opt( 'foot_note' ) ); ?></span></div>
+	<div class="copy"><span><?php echo esc_html( str_replace( '[year]', wp_date( 'Y' ), trim( kosei_opt( 'foot_copy' ) ) ?: '© [year] ' . kosei_opt( 'name_en' ) ) ); ?></span><span><?php echo esc_html( kosei_opt( 'foot_note' ) ); ?></span></div>
 </div></footer>
 <div class="bar">
 	<?php if ( kosei_tel() ) : ?><a href="<?php echo esc_url( kosei_tel_href() ); ?>">電話する</a><?php endif; ?>

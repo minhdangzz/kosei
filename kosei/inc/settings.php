@@ -132,6 +132,7 @@ function kosei_schema() {
 			'cta_ttl'   => array( '帯の見出し', 'text', '工事のご依頼・ご相談はお気軽に' ),
 			'cta_en' => array( '見出し横の英語（空欄で非表示）', 'text', 'Contact Us' ),
 			'cta_text'  => array( '帯の説明文', 'textarea', '現地調査やお見積もりのご相談も承っております。' ),
+			'foot_copy' => array( 'コピーライト（空欄なら「© 今年 会社名（英語）」を自動表示。[year] と書くと今年の西暦になります）', 'text', '' ),
 			'foot_note' => array( 'フッターの注記', 'text', '掲載写真の一部はイメージです。' ),
 		) ),
 		'company'   => array( '会社概要ページ', '項目名を空欄にすると表示されません。[TEL] は会社情報の電話番号に置き換わります。', $rep( 'company', $company, array( array( 'l', '項目名', 'text' ), array( 'v', '内容', 'textarea' ) ) ) + array(
