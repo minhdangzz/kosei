@@ -7,6 +7,7 @@
 </head>
 <body <?php body_class(); ?>>
 <?php wp_body_open(); ?>
+<?php ob_start( 'kosei_name_html' ); // footer.php で終了 ?>
 <a class="skip" href="#main">本文へ移動</a>
 <header class="top"><div class="in">
 	<a class="brand" href="<?php echo esc_url( home_url( '/' ) ); ?>">

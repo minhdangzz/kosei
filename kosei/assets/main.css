@@ -6,6 +6,7 @@
 *,*::before,*::after{box-sizing:border-box}
 html{font-size:90%;scroll-behavior:smooth;scroll-padding-top:6.5rem;-webkit-text-size-adjust:100%;text-size-adjust:100%}
 body{margin:0;background:#fff;color:var(--ink);font:400 1rem/1.95 "Zen Kaku Gothic New","Hiragino Kaku Gothic ProN","Yu Gothic",Meiryo,sans-serif;overflow-x:clip}
+.ks{font-family:Figtree,"Helvetica Neue",Arial,sans-serif;font-weight:700}
 img{max-width:100%;height:auto;display:block}
 a{color:var(--blue)}
 h1,h2,h3{line-height:1.5;font-weight:700;margin:0;word-break:auto-phrase;text-wrap:balance}
@@ -175,7 +176,7 @@ h2 .ph{display:inline-block}
 @media(max-width:782px){
  html{font-size:100%}
  .admin-bar .top{top:46px}.admin-bar .nav{top:119px}
- body{padding-bottom:62px;padding-bottom:calc(62px + env(safe-area-inset-bottom))}
+ body{padding-bottom:62px}
  .tel,.top .btn{display:none}
  .hero .bg{height:62vw;min-height:0}
  .hero .panel{position:static;width:auto;padding:1.8rem var(--gx) 1rem;border-radius:0}
@@ -193,9 +194,11 @@ h2 .ph{display:inline-block}
  .map iframe{height:20rem}
  .cta .btn{width:100%}
  .foot{padding-top:3.4rem}.foot .wrap{grid-template-columns:minmax(0,1fr)}
- .bar{display:flex;position:fixed;right:0;bottom:0;left:0;z-index:60;padding-bottom:env(safe-area-inset-bottom);background:var(--red);box-shadow:0 -1px 0 rgba(255,255,255,.45),0 4rem 0 var(--red)}
+ .bar{display:flex;position:fixed;right:0;bottom:0;left:0;z-index:60;background:var(--red);box-shadow:0 -1px 0 rgba(255,255,255,.45)}
  .bar a{flex:1;display:grid;place-items:center;min-height:62px;color:#fff;font-weight:700;font-size:1.06rem;text-decoration:none}.bar a:first-child:not(:only-child){border-right:1px solid rgba(255,255,255,.5)}
 }
+/* iPhone・iPad のみ：画面下のホームバー分の余白（Androidでは二重の余白になる） */
+@supports(-webkit-touch-callout:none){@media(max-width:782px){body{padding-bottom:calc(62px + env(safe-area-inset-bottom))}.bar{padding-bottom:env(safe-area-inset-bottom);box-shadow:0 -1px 0 rgba(255,255,255,.45),0 4rem 0 var(--red)}}}
 /* 横向きのスマホ */
 @media(min-width:783px) and (max-height:500px){
  .top .in{min-height:60px}.brand img,.custom-logo{height:42px}.nav{top:61px}.admin-bar .nav{top:93px}

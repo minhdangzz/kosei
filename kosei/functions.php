@@ -23,6 +23,8 @@ add_action( 'after_setup_theme', function () {
 } );
 
 add_action( 'wp_enqueue_scripts', function () {
+	// 本文のフォントには「Ō」がないため、社名の5文字だけ別フォントを読み込む
+	wp_enqueue_style( 'kosei-font-name', 'https://fonts.googleapis.com/css2?family=Figtree:wght@700&text=K%C5%8CSEI&display=swap', array(), null );
 	wp_enqueue_style( 'kosei-font', 'https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@400;500;700;900&display=swap', array(), null );
 	wp_enqueue_style( 'kosei', get_theme_file_uri( 'assets/main.css' ), array(), KOSEI_VER );
 	wp_add_inline_style( 'kosei', sprintf( ':root{--blue:%s;--pale:%s;--red:%s}', sanitize_hex_color( kosei_opt( 'c_main' ) ) ?: '#1766ad', sanitize_hex_color( kosei_opt( 'c_pale' ) ) ?: '#f1f7fd', sanitize_hex_color( kosei_opt( 'c_accent' ) ) ?: '#1766ad' ) );
@@ -50,6 +52,14 @@ add_shortcode( 'kosei_tel', function () {
 } );
 // 本文は日本語なので、サイトの言語設定に関わらず lang="ja" を出力
 add_filter( 'language_attributes', function ( $o ) { return is_admin() ? $o : preg_replace( '/lang="[^"]*"/', 'lang="ja"', $o ); } );
+
+/** 画面に出る「KŌSEI」をすべて同じ太字にそろえる（タグの属性・スクリプト・入力欄は対象外） */
+function kosei_name_html( $html ) {
+	$out = preg_replace_callback( '~<(script|style|textarea|select|title|svg)\b.*?</\1>|<!--.*?-->|<[^>]*>|K(?:Ō|O\x{0304})SEI~isu', function ( $m ) {
+		return '<' === $m[0][0] ? $m[0] : '<span class="ks">' . $m[0] . '</span>';
+	}, $html );
+	return null === $out ? $html : $out;
+}
 
 function kosei_menu( $location_class = '' ) {
 	wp_nav_menu( array(

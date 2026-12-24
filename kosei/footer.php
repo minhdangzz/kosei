@@ -26,6 +26,7 @@
 	<?php if ( kosei_tel() ) : ?><a href="<?php echo esc_url( kosei_tel_href() ); ?>">電話する</a><?php endif; ?>
 	<a href="<?php echo esc_url( is_page( 'contact' ) ? '#contact-form' : $contact ); ?>">お問い合わせ</a>
 </div>
+<?php ob_end_flush(); ?>
 <?php wp_footer(); ?>
 </body>
 </html>
