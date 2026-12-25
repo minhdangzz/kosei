@@ -15,11 +15,21 @@
 		<p><b><?php echo esc_html( kosei_opt( 'name' ) ); ?></b><br><?php echo esc_html( kosei_opt( 'addr' ) ); ?>
 		<?php if ( kosei_tel() ) : ?><br>TEL <a href="<?php echo esc_url( kosei_tel_href() ); ?>"><?php echo esc_html( kosei_tel() ); ?></a><?php endif; ?></p>
 	</div>
-	<nav aria-label="フッターメニュー"><ul>
-	<?php foreach ( kosei_pages() as $slug => $p ) : if ( 'home' === $slug ) { continue; } ?>
-		<li><a href="<?php echo esc_url( kosei_url( $slug ) ); ?>"><?php echo esc_html( $p['title'] ); ?></a></li>
-	<?php endforeach; ?>
-	</ul></nav>
+	<nav aria-label="フッターメニュー"><?php
+	wp_nav_menu( array(
+		'theme_location' => 'footer',
+		'container'      => false,
+		'menu_class'     => 'foot-menu',
+		'depth'          => 1,
+		'fallback_cb'    => function () {
+			echo '<ul>';
+			foreach ( kosei_pages() as $slug => $p ) {
+				if ( 'home' !== $slug ) { echo '<li><a href="' . esc_url( kosei_url( $slug ) ) . '">' . esc_html( $p['title'] ) . '</a></li>'; }
+			}
+			echo '</ul>';
+		},
+	) );
+	?></nav>
 	<div class="copy"><span><?php echo esc_html( str_replace( '[year]', wp_date( 'Y' ), trim( kosei_opt( 'foot_copy' ) ) ?: '© [year] ' . kosei_opt( 'name_en' ) ) ); ?></span><span><?php echo esc_html( kosei_opt( 'foot_note' ) ); ?></span></div>
 </div></footer>
 <div class="bar">

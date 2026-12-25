@@ -155,7 +155,7 @@ h2 .ph{display:inline-block}
 .foot .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:2.6rem 4rem}
 .foot .fm{width:9rem;margin-bottom:1.2rem}
 .foot a{color:var(--ink);text-decoration:none}.foot a:hover{color:var(--blue);text-decoration:underline}
-.foot ul{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.1rem 1.6rem}.foot li a{display:block;padding:.5rem 0}
+.foot ul{font-size:.9rem;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.1rem 1.6rem}.foot li a{display:block;padding:.5rem 0}
 .copy{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:.4rem 1.8rem;justify-content:space-between;padding-top:1.6rem;border-top:1px solid var(--line);font-size:.9rem;color:var(--sub)}
 .bar{display:none}
 .customize-partial-edit-shortcut{left:12px!important;top:12px!important}

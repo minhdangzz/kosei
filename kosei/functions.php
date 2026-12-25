@@ -19,7 +19,7 @@ add_action( 'after_setup_theme', function () {
 	add_theme_support( 'responsive-embeds' );
 	add_theme_support( 'editor-styles' );
 	add_editor_style( 'assets/main.css' );
-	register_nav_menus( array( 'primary' => 'メインメニュー' ) );
+	register_nav_menus( array( 'primary' => 'メインメニュー', 'footer' => 'フッターメニュー' ) );
 } );
 
 add_action( 'wp_enqueue_scripts', function () {
@@ -151,13 +151,37 @@ function kosei_setup() {
 	}
 }
 add_action( 'after_switch_theme', 'kosei_setup' );
+/** フッターメニューを一度だけ作成（以後は「外観 > メニュー」で自由に編集できる） */
+function kosei_setup_footer_menu() {
+	if ( get_option( 'kosei_footer_menu_done' ) ) { return; }
+	update_option( 'kosei_footer_menu_done', '1' );
+	if ( has_nav_menu( 'footer' ) ) { return; }
+	$loc = (array) get_theme_mod( 'nav_menu_locations', array() );
+	// メインメニューで名前を変えている場合は、その名前を引き継ぐ
+	$names = array();
+	foreach ( ! empty( $loc['primary'] ) ? (array) wp_get_nav_menu_items( $loc['primary'] ) : array() as $i ) {
+		if ( is_object( $i ) && 'page' === $i->object ) { $names[ (int) $i->object_id ] = $i->title; }
+	}
+	$old  = wp_get_nav_menu_object( 'KOSEI フッター' );
+	$menu = $old ? $old->term_id : wp_create_nav_menu( 'KOSEI フッター' );
+	if ( is_wp_error( $menu ) ) { return; }
+	foreach ( $old ? array() : kosei_pages() as $slug => $p ) {
+		$page = 'home' === $slug ? null : get_page_by_path( $slug );
+		if ( ! $page || 'publish' !== $page->post_status ) { continue; }
+		wp_update_nav_menu_item( $menu, 0, array( 'menu-item-title' => wp_slash( $names[ $page->ID ] ?? $page->post_title ), 'menu-item-object' => 'page', 'menu-item-object-id' => $page->ID, 'menu-item-type' => 'post_type', 'menu-item-status' => 'publish' ) );
+	}
+	$loc['footer'] = $menu;
+	set_theme_mod( 'nav_menu_locations', $loc );
+}
+add_action( 'after_switch_theme', 'kosei_setup_footer_menu', 20 );
 // フックが動かない環境（WP-CLIやサーバー移行など）でも、管理画面を開いた時に一度だけ実行
-add_action( 'admin_init', function () { if ( current_user_can( 'switch_themes' ) && ! wp_doing_ajax() ) { kosei_setup(); } } );
+add_action( 'admin_init', function () { if ( current_user_can( 'switch_themes' ) && ! wp_doing_ajax() ) { kosei_setup(); kosei_setup_footer_menu(); } } );
 // お問い合わせは右側の赤いボタンがあるので、PC幅のメニューでは重複を隠す
-add_filter( 'nav_menu_css_class', function ( $c, $item ) {
+add_filter( 'nav_menu_css_class', function ( $c, $item, $args = null ) {
+	if ( 'primary' !== ( $args->theme_location ?? '' ) ) { return $c; }
 	$p = get_page_by_path( 'contact' );
 	if ( $p && (int) $item->object_id === $p->ID ) { $c[] = 'only-sp'; }
 	return $c;
-}, 10, 2 );
+}, 10, 3 );
 // グループブロックに余分な div が入るとグリッドが崩れるため無効化
 add_action( 'init', function () { remove_filter( 'render_block_core/group', 'wp_restore_group_inner_container', 10 ); } );
