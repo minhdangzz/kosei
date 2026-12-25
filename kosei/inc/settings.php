@@ -18,7 +18,7 @@ function kosei_schema() {
 		array( 'タイル', "タイル張り工事\nタイル床", 'case-14.jpg' ),
 		array( 'ブロック・レンガ', "ブロック工事\n化粧ブロック\nレンガブロック", 'case-09.jpg' ),
 		array( '床・コンクリート', "コンクリート\n土間床\nケミクリート\nタフクリート", 'case-10.jpg' ),
-		array( '防水', '防水シート', 'mat-sheet.jpg' ),
+		array( '', '', '' ),
 		array( '', '', '' ),
 	);
 	$strengths = array(
