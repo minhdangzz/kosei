@@ -52,13 +52,11 @@ function kosei_s_strengths() {
 	echo '</ol>'; kosei_btn( '強みを詳しく見る', 'strengths' ); echo '</div></div></section>';
 }
 function kosei_s_message() {
-	kosei_open( 'message', 'pale' ); kosei_h2( 'message_label', 'message_en' ); echo '<div class="half"><div>';
+	kosei_open( 'message', 'pale' ); kosei_h2( 'message_label', 'message_en' ); echo '<div class="half top-al"><div class="msg">';
 	$tag = kosei_opt( 'message_label' ) ? 'h3' : 'h2';
 	if ( kosei_opt( 'message_ttl' ) ) { echo "<$tag class=\"catch\">" . esc_html( kosei_opt( 'message_ttl' ) ) . "</$tag>"; }
-	kosei_paras( kosei_opt( 'message_text' ) );
-	$sign = kosei_lines( 'message_sign' );
-	if ( $sign ) { echo '<p><b>' . esc_html( end( $sign ) ) . '</b></p>'; }
-	if ( kosei_opt( 'message_btn' ) ) { kosei_btn( kosei_opt( 'message_btn' ), 'message' ); } echo '</div>'; kosei_photo( 'message_img' ); echo '</div></section>';
+	kosei_paras( kosei_opt( 'message_ptext' ) ); kosei_paras( kosei_opt( 'message_sign' ), 'sign' );
+	echo '</div>'; kosei_photo( 'message_img' ); echo '</div></section>';
 }
 function kosei_s_flow() {
 	kosei_open( 'flow' ); kosei_h2( 'flow_ttl', 'flow_en' ); kosei_paras( kosei_opt( 'flow_lead' ), 'lead' ); echo '<ol class="steps">';
